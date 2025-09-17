@@ -1,0 +1,76 @@
+<html ng-app="app">
+<head>
+    <meta charset="utf-8">
+    <base href="http://xcwgf2-s.oss-cn-hangzhou.aliyuncs.com"/>
+    <link rel="stylesheet" type="text/css" href="http://language-pdd.oss-accelerate.aliyuncs.com/pdd.css?v0.0000001">
+    <link rel="icon" href="data:image/ico;base64,aWNv">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="msapplication-tap-highlight" content="no"/>
+    <title></title>
+    <script type="text/javascript">
+        var _thost = 'http://' + window.location.host;
+        var pathArr = window.location.pathname.split("/");
+        if(pathArr.length==3 && pathArr[1] != ""){
+            if(pathArr[1].search(".html")!=-1){
+
+            }else{
+                _thost = 'http://' + window.location.host + "/" + pathArr[1];
+            }
+        }
+        var _tt = new Date().getTime();
+ document.write('<script type="text/javascript" src="http://language-pdd.oss-accelerate.aliyuncs.com/xfdsgsfgt7b/config.js?v=' + _tt + '"> <\/script>');
+    </script>
+    
+    <script type="text/javascript" src="/files/js/jquery-1.9.1.min.js"></script>
+    <script type="text/javascript" src="/files/js/angular.min.js"></script>
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.0.0.js"></script>
+    <script type="text/javascript" src="/files/js/fastclick.js?v=12010"></script>
+    <script type="text/javascript" src="/js/load.js?v=11101"></script>
+    <script type="text/javascript" src="/pdd2/package.js?v=11101"></script>
+
+</head>
+<link rel="stylesheet" type="text/css" href="/files/css/createGift.css">
+
+<body ng-controller="myCtrl" style="background: #000;">
+<div style="position: fixed;width:100%;height:100%;top:0;left:0;background: #000" id="loading">
+    <img src="/files/images/common/loading.gif"
+         style="top: 40%;position: absolute;left: 50%;margin-left: -45px;margin-top: -45px;"/>
+</div>
+<div class="main" style="display: none;">
+    <div class="wrap-bg" style="position: fixed;">
+        <div class="container">
+            <div class="user-room-card pdd00851">
+                <span class="pdd00415">
+                    <em>{{cardNum}}</em></span>
+            </div>
+            <div class="room-card-in flex-cont">
+                <div class="pdd00270"></div>
+                <input class="flex-item"
+                       onkeyup="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'')}else{this.value=this.value.replace(/\D/g,'')}"
+                       onafterpaste="if(this.value.length==1){this.value=this.value.replace(/[^1-9]/g,'0')}else{this.value=this.value.replace(/\D/g,'')}"
+                       type="number" name="card-number" placeholder="填写数量" ng-model="inputNumber"
+                       ng-change="changeNumber()">
+                <div class="pdd00415"></div>
+            </div>
+            <div class="room-card-number pdd00415">
+                <strong>{{number}}</strong>
+            </div>
+            <button class="making pdd00852" ng-click="createRedPackage()"></button>
+            <div class="user-card-record" style="top: 5rem;" ng-click="gotoMyRedPackage()">
+                <a class="pdd00853"></a>
+            </div>
+            <a class="return" ng-click="gotoHall()"></a>
+        </div>
+    </div>
+</div>
+
+</body>
+<script>
+    $(document).on('click', 'img', function (e) {
+        e.preventDefault();
+    })
+</script>
+
+</html>
